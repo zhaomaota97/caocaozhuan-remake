@@ -2,10 +2,23 @@
 
 ## Ready-to-run build
 
-The complete self-contained Windows build is bundled at
-`release/caocaozhuan-remake/`. Run `release/caocaozhuan-remake/Ekd5.exe` from
-inside that directory. No original game installation is required, and the
-directory can be copied to another compatible Windows machine as a whole.
+Download the complete self-contained Windows build from the
+[latest release](https://github.com/zhaomaota97/caocaozhuan-remake/releases/latest).
+Extract `caocaozhuan-remake-v1.0.0.zip` and run `caocaozhuan-remake/Ekd5.exe`
+from inside the extracted directory. No original game installation is
+required, and the directory can be copied to another compatible Windows
+machine as a whole.
+
+The files are not encrypted. The game's `.e5`, `.e5s`, `.eex`, `.wav`, `.avi`,
+`.dll` and `.exe` files are binary formats, so GitHub may display their API
+payload as base64 or unreadable bytes. The `recovered/*/text.asm` files are
+per-instruction MASM source and intentionally contain hexadecimal byte
+directives alongside disassembly comments. Use the release ZIP for normal
+installation rather than opening individual binary files in GitHub's source
+viewer.
+
+The same complete build is also retained at `release/caocaozhuan-remake/`
+inside the repository for source-level inspection.
 
 The release contains the rebuilt game modules, all game resources, fonts,
 portraits, battlefield data, sound effects and music. It has no symbolic links
