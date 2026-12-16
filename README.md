@@ -4,30 +4,17 @@
 
 Download the complete self-contained Windows build from the
 [latest release](https://github.com/zhaomaota97/caocaozhuan-remake/releases/latest).
-Extract `caocaozhuan-remake-v1.0.0.zip` and run `caocaozhuan-remake/Ekd5.exe`
-from inside the extracted directory. No original game installation is
-required, and the directory can be copied to another compatible Windows
-machine as a whole.
+Extract `caocaozhuan-remake-v1.1.0.zip` and run `caocaozhuan-remake/Ekd5.exe`
+from inside the extracted directory. No original game installation is required.
 
-The files are not encrypted. The game's `.e5`, `.e5s`, `.eex`, `.wav`, `.avi`,
-`.dll` and `.exe` files are binary formats, so GitHub may display their API
-payload as base64 or unreadable bytes. The `recovered/*/text.asm` files are
-per-instruction MASM source and intentionally contain hexadecimal byte
-directives alongside disassembly comments. Use the release ZIP for normal
-installation rather than opening individual binary files in GitHub's source
-viewer.
+The files are not encrypted. The `.e5`, `.e5s`, `.eex`, `.wav`, `.avi`, `.dll`
+and `.exe` files are binary formats, so GitHub may display their payload as
+base64 or unreadable bytes. The recovered `text.asm` files are MASM source and
+contain hexadecimal instruction bytes with disassembly comments. Use the ZIP
+for normal installation.
 
-The same complete build is also retained at `release/caocaozhuan-remake/`
-inside the repository for source-level inspection.
-
-The release contains the rebuilt game modules, all game resources, fonts,
-portraits, battlefield data, sound effects and music. It has no symbolic links
-or junctions and does not read assets from an external game directory.
-
-## Reconstructed source
-
-Recovered instruction source, code-free module templates, build tools,
-manifests and acceptance evidence are included in this repository.
+The complete build is retained at `release/caocaozhuan-remake/` and includes all
+game resources, fonts, portraits, battlefield data, sounds and music.
 
 This tree is the Windows-only source reconstruction of `Ekd5.exe` and its
 runtime DLLs. It is not a remake and it does not share game logic with the Web
@@ -97,4 +84,12 @@ Run every source, template, module and resource gate with:
 ```powershell
 python desktop-native/tools/run_desktop_acceptance.py
 ```
+
+## Global speed menu
+
+The native runtime includes a source-built `AutoDLL.dll` proxy. It preserves the
+recovered `ASave` and `dummy` exports, loads the byte-identical recovered module
+as `AutoDLLCore.dll`, and adds a fourth top-level speed menu with `1x`, `2x`,
+`3x` and `5x` options. The implementation and verification contract are in
+`docs/desktop-port/speed-extension.md`.
 
