@@ -1,0 +1,42 @@
+{
+  "target": {
+    "path": "Ekd5.exe",
+    "sha256": "199b1b67cf966ead46c49b430b9aab84bdc7d4f0e8dfa8e0ebeec5da280b01e0",
+    "format": "PE32",
+    "architecture": "x86"
+  },
+  "tools": {
+    "rea": "6.5.0",
+    "ghidra": "12.1.4",
+    "java": "Temurin 21",
+    "rizin": "0.9.1"
+  },
+  "verified": {
+    "e5": {"magic": "Ls12", "index_offset": "0x110", "record_size": 12, "decoder": "custom LZSS", "data_resources": 10, "mmap_resources": 115},
+    "e5_dictionary": {"offset": "0x10", "size": 256},
+    "eex": {"magic": "EEX\\0", "loader": "0x417ed2", "interpreter": "0x410273"},
+    "e5s": {"common_store": "SVCMN.E5S", "accessor": "0x41a1b0"}
+    ,"map_subsystem": {"initializer": "0x42bbc0", "mapdata_xref": "0x42bc1c", "work_buffers": ["0x384000", "0x2c7900", "0x19000"]}
+    ,"distinct_record_observations": {
+      "table_0x4a1140": {"stride": "0x19", "classification_byte": "0x11", "reader": "0x40c6ea"},
+      "table_0x4a1b68": {"stride": "0x48", "aggregated_byte": "0x2c", "reader": "0x4065d0"},
+      "table_0x4b2c50": {"stride": "0x24", "semantics": "not fully recovered"}
+    }
+  },
+  "evidence_addresses": {
+    "e5_open": "0x41b51e",
+    "e5_index": "0x41fc89",
+    "e5_dispatch": "0x41b606",
+    "e5_record_expand": "0x408be3",
+    "e5_bit_reader": "0x41fa24",
+    "e5_chunk_reader": "0x41f9b0",
+    "e5_backref": "0x41fbd7",
+    "e5_dictionary_init": "0x41fb35"
+  },
+  "open_questions": [
+    "Exact EEX header table-to-command offset",
+    "Semantic meaning of EEX opcodes beyond 0 and 1",
+    "Core battle/damage function names and data structures",
+    "Visual decoding of fixed-size Mmap resources"
+  ]
+}
